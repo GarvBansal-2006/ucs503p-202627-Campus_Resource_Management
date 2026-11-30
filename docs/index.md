@@ -143,7 +143,7 @@ npm run dev
 | **Project Proposal** | Formal LaTeX project proposal document detailing problem formulation, scope, and technical roadmap | [View Proposal PDF](project-proposal/CampusResourceManagement.pdf) |
 | **Project Presentation** | Evaluation deck with architecture diagrams and workflow proposals | [View Slide Deck PDF](Project_Presentation.pdf) |
 | **UML Entity-Relationship Diagram** | Database architecture schema | [View ERD PDF](diagrams/ERDiagram.pdf) |
-| **UML Data Flow Diagram** | System process decomposition and data verification flow | [View DFD PDF](DataFlowDiagram.pdf) |
+| **UML Data Flow Diagram** | System process decomposition and data verification flow | [View DFD PDF](diagrams/DataFlowDiagram.pdf) |
 | **UML Use Case Diagram** | Actor boundaries and dependencies for coordinators, faculty, and students | [View Use Case PDF](diagrams/UseCase.pdf) |
 | **UML Activity Diagram** | Workflow modeling for the automated conflict detection engine | [View Activity PDF](diagrams/activityDiagram.pdf) |
 | **UML Class Diagram** | Structural domain classes, attributes, methods, and relationships | [View Class Diagram PDF](diagrams/classDiag.pdf) |
@@ -152,6 +152,8 @@ npm run dev
 | **UML Deployment Diagram** | Physical hardware, cloud nodes (Render/Atlas), and runtime artifacts | [View Deployment Diagram PDF](diagrams/deploymentdiagram.pdf) |
 | **Prototype Report** | Detailed evaluation report of the MVP and backend logic | [View Prototype Report PDF](project-report-prototype-stage/CampusResourceAllocatorPrototypeDocument.pdf) |
 | **Prototype Presentation** | Prototype evaluation presentation deck detailing the working MVP and architecture | [View Prototype Presentation PDF](Prototype%20Presentation.pdf) |
+| **Final Report** | Formal comprehensive project report detailing complete system architecture and verification | [View Final Report PDF](Final_Report.pdf) |
+| **Final Presentation** | Final project presentation deck covering system architecture, features, and evaluation | [View Final Presentation PDF](Final_Presentation.pdf) |
 | **Project Gantt Chart** | Automated project schedule and tracking timeline | [View Gantt Chart PDF](gantChart.pdf) |
 
 ---
