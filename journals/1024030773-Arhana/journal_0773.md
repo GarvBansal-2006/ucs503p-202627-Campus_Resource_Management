@@ -69,10 +69,13 @@
 * Enhanced Student Portal notification view to hide outdated announcements by default with toggleable archive view.
 * Implemented quick-dismiss action buttons on notification cards and audited UI responsiveness.
 
-### Week 15 (Nov 24 - Nov 30): Admin UI Streamlining, UML Organization & End-to-End Verification
+### Week 15 (Nov 24 - Nov 30): Diagram Modernization, Cloud Deployment, Final Report & Presentation
 
-* Refactored the Admin Portal sidebar navigation across `AdminLayout.jsx` and dashboard views, removing deprecated navigation items (*Exam Scheduling* and *Settings*) to focus administrative controls on direct scheduling, requests, and venue overrides.
-* Polished the Venue Collision and Alternative Recommendation modal overlays to clearly display 3D proximity tags (e.g. `35m away`, `44m away`), venue capacity thresholds, and one-click booking redirection.
-* Reorganized formal UML architecture deliverables into the structured `docs/diagrams/` repository directory, ensuring clean separation of design models.
-* Performed end-to-end user manual verification across all 20 system test vectors in the browser, validating responsive layouts, conflict notifications, and schedule grid rendering across Faculty, Admin, and Student portals.
+* Replaced and updated outdated architectural diagrams (UML Class Diagram, Sequence Diagram, Collaboration Diagram, and Deployment Diagram) to align with our full-stack MERN implementation and 3D proximity coordinates.
+* Reorganized all UML deliverables into the dedicated `docs/diagrams/` repository directory and updated documentation links on GitHub Pages.
+* Deployed the project live to cloud production on Render (`https://campus-resource-management-aecw.onrender.com`) integrated with MongoDB Atlas, verifying client bundle routing and mobile responsiveness.
+* Refactored the Admin Portal sidebar navigation in `AdminLayout.jsx` by removing obsolete placeholder menus (*Exam Scheduling* and *Settings*) to streamline administrative operations.
+* Executed complete browser verification across all 20 formal system test cases and polished the Alternative Recommendation cards with precise 3D distance metrics (`35m away`, `44m away`).
+* Authored and compiled the formal Final Project Report detailing frontend architecture and conflict resolution workflows.
+* Assembled the Final Evaluation Presentation slide deck summarizing the end-to-end system design, UI/UX evolution, and live deployment demonstration.
 
