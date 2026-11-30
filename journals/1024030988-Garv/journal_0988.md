@@ -69,12 +69,18 @@
 * Resolved Express route handling, Vite production asset serving, and React Router root basename routing.
 * Added lifecycle filters to automatically turn off outdated notifications on the Student Portal, including purge endpoints.
 
-### Week 15 (Nov 24 - Nov 30): Cloud Production Deployment, Outdated Diagram Modernization & Final Deliverables
+### Week 14 (Nov 17 - Nov 23): Modernizing Outdated Architectural Diagrams & Cloud Infrastructure
 
-* Deployed the full-stack application live to production on Render (`https://campus-resource-management-aecw.onrender.com`) integrated with MongoDB Atlas cloud database clustering.
-* Overhauled and updated outdated architectural deliverables (Data Flow Diagram, Entity-Relationship Diagram, and System Deployment Model) to accurately represent the active Express backend and collision engine.
-* Diagnosed and fixed the venue conflict detection logic in `availabilityRoutes.js`, ensuring the 3D spatial recommender consistently computes Euclidean proximities and suggests unoccupied venues during room collisions.
-* Conducted rigorous end-to-end execution of all 20 formal system test cases covering role-based authentication, capacity validations, batch timetable collision guards, alternative venue booking, and admin approval workflows.
-* Co-authored and finalized the comprehensive Final Project Report and Final Presentation slide deck covering complete system architecture, mathematical formulations, and cloud evaluation.
+* Overhauled and updated outdated architectural deliverables (Data Flow Diagram, Entity-Relationship Diagram, and System Deployment Model) to accurately represent real-time conflict detection and cloud infrastructure.
+* Re-architected the `docs/diagrams/` repository structure for clean separation of design models and MkDocs deliverable tracking.
+* Verified live database synchronization, automated wake-up routines, and environment variables on the Render production service.
+* Re-seeded the MongoDB Atlas cluster with standardized test accounts and full semester timetable allocations.
+
+### Week 15 (Nov 24 - Nov 30): Final Project Report, Presentation Deck & Collision Engine Fix
+
+* Co-authored and compiled the comprehensive formal Final Project Report detailing software requirements, 3D Euclidean recommender mathematics, and system verification results.
+* Designed and assembled the Final Evaluation Presentation slide deck summarizing the end-to-end system design, architectural diagrams, and live cloud demonstration.
+* Diagnosed and fixed the venue conflict detection logic in `availabilityRoutes.js`, ensuring the 3D spatial recommender consistently suggests unoccupied venues during room collisions.
+* Conducted rigorous end-to-end execution of all 20 formal system test cases covering role-based authentication, capacity validations, and batch schedule guards.
 * Automated the MkDocs GitHub Actions deployment pipeline (`.github/workflows/mkdocs.yml`), introducing self-healing directory and symlink setup to ensure robust, fault-tolerant GitHub Pages builds.
 

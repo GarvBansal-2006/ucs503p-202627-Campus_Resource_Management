@@ -63,19 +63,23 @@
 * Added `FacultyHistory` and `Notifications` components with real-time status badges and alerts.
 * Consolidated application styling into `index.css` and removed redundant CSS files.
 
-### Week 14 (Nov 10 - Nov 16): Production Testing & Student Portal Enhancements
+### Week 13 (Nov 3 - Nov 16): Production Testing & Student Portal Enhancements
 
 * Verified production UI workflows and client bundle routing on the live Render deployment (`https://campus-resource-management-aecw.onrender.com`).
 * Enhanced Student Portal notification view to hide outdated announcements by default with toggleable archive view.
 * Implemented quick-dismiss action buttons on notification cards and audited UI responsiveness.
 
-### Week 15 (Nov 24 - Nov 30): Diagram Modernization, Cloud Deployment, Final Report & Presentation
+### Week 14 (Nov 17 - Nov 23): Updating Outdated Diagrams & Admin Portal Refactoring
 
 * Replaced and updated outdated architectural diagrams (UML Class Diagram, Sequence Diagram, Collaboration Diagram, and Deployment Diagram) to align with our full-stack MERN implementation and 3D proximity coordinates.
-* Reorganized all UML deliverables into the dedicated `docs/diagrams/` repository directory and updated documentation links on GitHub Pages.
-* Deployed the project live to cloud production on Render (`https://campus-resource-management-aecw.onrender.com`) integrated with MongoDB Atlas, verifying client bundle routing and mobile responsiveness.
-* Refactored the Admin Portal sidebar navigation in `AdminLayout.jsx` by removing obsolete placeholder menus (*Exam Scheduling* and *Settings*) to streamline administrative operations.
-* Executed complete browser verification across all 20 formal system test cases and polished the Alternative Recommendation cards with precise 3D distance metrics (`35m away`, `44m away`).
-* Authored and compiled the formal Final Project Report detailing frontend architecture and conflict resolution workflows.
-* Assembled the Final Evaluation Presentation slide deck summarizing the end-to-end system design, UI/UX evolution, and live deployment demonstration.
+* Reorganized all UML deliverables into the dedicated `docs/diagrams/` repository directory and synchronized the documentation homepage layout.
+* Refactored the Admin Portal sidebar navigation in `AdminLayout.jsx` by removing obsolete placeholder menus (*Exam Scheduling* and *Settings*) to focus purely on active resource management.
+* Polished the Venue Collision and Alternative Recommendation modal overlays to clearly display 3D proximity tags (e.g. `35m away`, `44m away`) and venue capacity thresholds.
+
+### Week 15 (Nov 24 - Nov 30): Final Report, Final Presentation Deck & Full-Suite Verification
+
+* Authored and compiled the formal Final Project Report detailing frontend architecture, component design patterns, and conflict resolution interfaces.
+* Created the Final Evaluation Presentation slide deck summarizing UI/UX evolution, test results, and live cloud deployment demonstration.
+* Performed end-to-end user manual verification across all 20 system test vectors in the browser, validating responsive layouts, conflict notifications, and schedule grid rendering across Faculty, Admin, and Student portals.
+* Verified reactive status indicators, error alert banners, and seamless one-click alternative venue redirection.
 
