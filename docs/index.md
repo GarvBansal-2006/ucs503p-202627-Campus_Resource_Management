@@ -27,6 +27,14 @@
 * **Academic Supervisor & Lab Instructor:** **Dr. Jeelani Asif** (Department of Computer Science & Engineering, TIET Patiala)
 * **Course Code:** UCS503P — Software Engineering Project (Academic Year 2026–27)
 
+### 🔑 Evaluation & Demo Credentials
+
+| Role | Email | Password | Access Scope |
+| :--- | :--- | :--- | :--- |
+| **Faculty Coordinator** | `faculty1@test.edu` | `password` | Submit venue requests, inspect conflicts, and book alternative rooms |
+| **System Administrator** | `admin1@test.edu` | `password` | Master schedule viewer, pending approval queue, and venue overrides |
+| **Student** | `student1@test.edu` | `password` | Personalized timetable view (Batch `3c51`) and real-time conflict alerts |
+
 ---
 
 ## Executive Overview
@@ -38,9 +46,9 @@ There is a fundamental communication gap between **when campus resources are pre
 
 **Campus Resource Management** solves this through an automated venue booking platform:
 
-1. **Venue Booking Portal:** Timetable coordinators submit booking requests specifying required capacity, facilities, and time slot.
+1. **Venue Booking Portal:** Faculty submit booking requests specifying required capacity, venue, time slot, and affected student batches.
 2. **Automated Conflict Detection:** Dynamically validates requests against existing bookings to generate instant conflict alerts.
-3. **Rule-Based Venue Recommender:** Cross-examines available rooms to rank suitable alternative venues, ensuring graceful conflict resolution and immediate notifications to all affected users.
+3. **3D Spatial Venue Recommender:** Cross-examines available rooms using 3D Euclidean distances to rank suitable alternative venues, ensuring graceful conflict resolution and immediate notifications to all affected users.
 
 ---
 
@@ -52,31 +60,31 @@ There is a fundamental communication gap between **when campus resources are pre
 
     ---
 
-    Timetable coordinators submit booking requests specifying required capacity, facilities (projectors, computers, etc.), time slot, and activity type (lecture, placement examination, orientation).
+    Faculty coordinators submit booking requests specifying required venue, capacity, time slot, and affected student batches.
 
 -   :material-alert-circle-outline: **Automated Conflict Detection**
 
     ---
 
-    The system dynamically validates requests against existing bookings and generates alerts when resource conflicts or double bookings are detected on campus.
+    The system dynamically validates requests against existing bookings and student batch schedules, generating immediate conflict alerts when resource collisions or double bookings are detected.
 
--   :material-map-marker-distance: **Alternative Venue Recommendation**
-
-    ---
-
-    For conflicting requests, the system automatically identifies and recommends unoccupied venues that satisfy capacity, resource, and scheduling requirements using proximity constraints.
-
--   :material-scale-balance: **Conflict Resolution Workflow**
+-   :material-map-marker-distance: **3D Spatial Venue Recommendation**
 
     ---
 
-    Coordinators can review conflicting activities, view expected occupancy and responsible faculty, and select an appropriate action such as relocating or rescheduling a lower-priority activity.
+    For conflicting requests, the system automatically computes 3D Euclidean distances across campus blocks (LT, LP, and CSED) to identify and rank physically closest unoccupied venues.
+
+-   :material-scale-balance: **Conflict Resolution & Approval Workflow**
+
+    ---
+
+    Administrators review pending venue requests in a centralized queue, inspect student rosters, and approve or reject allocations with custom administrative remarks.
 
 -   :material-bell-ring-outline: **Automated Notifications**
 
     ---
 
-    Affected students and faculty are notified immediately when a scheduled activity is relocated, suspended, or modified, ensuring transparent communication.
+    Affected students and faculty receive real-time notifications with status indicators whenever an activity is scheduled, relocated, or modified.
 
 </div>
 
@@ -102,15 +110,15 @@ The platform decouples frontend interaction, backend logic, and database storage
 
     - RESTful Endpoints & Role-Based Access Control
     - Automated Conflict Detection Service
-    - Rule-Based Venue Recommender
+    - 3D Spatial Venue Recommender
 
 -   :material-database: **Data Layer (MongoDB / Mongoose)**
 
     ---
 
     - Users, Roles, and Permissions
-    - Rooms & Resource Specifications
-    - Booking, Allocations, and Conflict History
+    - Rooms & 3D Spatial Specifications
+    - Dynamic Bookings, Allocations, and Notifications
 
 </div>
 

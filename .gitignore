@@ -4,6 +4,12 @@ node_modules/
 dist/
 .env
 
+# Local Manual Testing Documents (Local only - do not push to GitHub)
+*TestingWorkbook.pdf
+*TestCase*.pdf
+*test_cases*.md
+*VerifiedTestCase*.pdf
+
 ## Python.gitignore
 ## ----------------------------------------------------
 

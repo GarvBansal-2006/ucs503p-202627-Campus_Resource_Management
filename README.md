@@ -18,6 +18,14 @@ The Campus Resource Management platform is deployed and publicly accessible onli
 * **Cloud Infrastructure:** Hosted on **Render** (single-service Node.js Express backend serving production React Vite bundle)
 * **Database Cluster:** **MongoDB Atlas** cloud database with automated connection pooling and replication
 
+### 🔑 Evaluation & Demo Credentials
+
+| Role | Email | Password | Access Scope |
+| :--- | :--- | :--- | :--- |
+| **Faculty Coordinator** | `faculty1@test.edu` | `password` | Submit venue requests, inspect conflicts, and book alternative rooms |
+| **System Administrator** | `admin1@test.edu` | `password` | Master schedule viewer, pending approval queue, and venue overrides |
+| **Student** | `student1@test.edu` | `password` | Personalized timetable view (Batch `3c51`) and real-time conflict alerts |
+
 ---
 
 ## Overview
@@ -26,17 +34,17 @@ Campus lecture halls and laboratories are often reallocated for placement activi
 
 The **Conflict Resolution System for a University Campus** is an automated venue booking platform that aims to streamline university workflows and improve learning by reducing the time and effort required to allocate campus resources.
 
-By coupling a **Venue Booking Portal** with an **Automated Conflict Detection Engine**, this system evaluates available rooms against specified constraints, ranks suitable venues, and gracefully resolves double bookings through rule-based recommendations.
+By coupling a **Venue Booking Portal** with an **Automated Conflict Detection Engine**, this system evaluates available rooms against specified constraints, ranks suitable venues, and gracefully resolves double bookings through 3D proximity-based recommendations.
 
 ---
 
 ## Key Features
 
-- **Venue Booking Portal:** Timetable coordinators submit booking requests specifying required capacity, facilities (projectors, computers, etc.), time slot, and activity type (lecture, placement examination, orientation).
-- **Automated Conflict Detection:** The system dynamically validates requests against existing bookings and generates alerts when resource conflicts or double bookings are detected.
-- **Alternative Venue Recommendation:** For conflicting requests, the system identifies and recommends unoccupied venues that satisfy capacity, resource, and scheduling requirements.
-- **Conflict Resolution Workflow:** Coordinators can review conflicting activities, view expected occupancy and responsible faculty, and select an appropriate action such as relocating or rescheduling a lower-priority activity.
-- **Automated Notifications:** Affected students and faculty are notified immediately when a scheduled activity is relocated, suspended, or modified.
+- **Venue Booking Portal:** Faculty coordinators submit booking requests specifying required venue, capacity, time slot, and affected student batches.
+- **Automated Conflict Detection:** The system dynamically validates requests against existing bookings and student batch timetables, generating immediate conflict alerts when resource collisions or double-bookings are detected.
+- **3D Spatial Venue Recommender:** For occupied venues, the system computes 3D Euclidean distances across campus blocks (LT, LP, CSED) to identify, rank, and suggest physically closest unoccupied venues.
+- **Administrative Conflict Resolution:** Administrators review conflicting requests in a centralized approval queue, view student rosters, and approve or reject allocations with custom remarks.
+- **Automated Notifications:** Affected students and faculty receive real-time notifications with status indicators whenever an activity is scheduled, relocated, or modified.
 
 ---
 
@@ -61,16 +69,16 @@ flowchart TD
 
     subgraph Database["Data Layer (MongoDB / Mongoose)"]
         Users[("Users & Roles")]
-        Rooms[("Rooms & Resource Specs")]
-        Bookings[("Bookings & Allocations")]
-        Conflicts[("Conflict & Resolution History")]
+        Rooms[("Rooms & 3D Coordinates")]
+        Bookings[("Activities & Schedules")]
+        NotificationsDB[("Notifications & Alerts")]
     end
 
     UI & ConflictView --> Router
     Router --> Auth
     Router --> ConflictEngine
     Router --> Recommender
-    ConflictEngine & Recommender --> Rooms & Bookings & Conflicts
+    ConflictEngine & Recommender --> Rooms & Bookings & NotificationsDB
     Router --> Users
     Recommender --> Notifications
 ```
@@ -95,8 +103,8 @@ ucs503p-202627-Campus_Resource_Management/
 ├── assets/                                 # Static themes, logos, and styling
 ├── code/                                   # Full-Stack Application Codebase
 │   ├── backend/                            # Node.js Express Backend
-│   │   ├── models/                         # Mongoose schemas (Activity, Room, User)
-│   │   ├── routes/                         # API endpoint handlers
+│   │   ├── models/                         # Mongoose schemas (Activity, Room, User, Notification)
+│   │   ├── routes/                         # API endpoint handlers (admin, auth, availability)
 │   │   ├── index.js                        # Main Express server entrypoint
 │   │   └── package.json                    # Backend dependencies
 │   └── frontend/                           # React + Vite Web App
@@ -104,15 +112,28 @@ ucs503p-202627-Campus_Resource_Management/
 │       ├── public/                         # Static assets
 │       ├── index.html                      # Main HTML template
 │       └── package.json                    # Frontend dependencies
-├── docs/                                   # MkDocs documentation site source
-│   ├── Project_Presentation.pdf            # Slide Presentation Deck
-│   ├── UseCaseDiagram.pdf                  # UML Use Case Diagram
+├── docs/                                   # MkDocs documentation & deliverables
+│   ├── diagrams/                           # Formal UML architectural models
+│   │   ├── ERDiagram.pdf                   # UML Entity-Relationship Diagram
+│   │   ├── DataFlowDiagram.pdf             # UML Data Flow Diagram
+│   │   ├── UseCase.pdf                     # UML Use Case Diagram
+│   │   ├── activityDiagram.pdf             # UML Activity Diagram
+│   │   ├── classDiag.pdf                   # UML Class Diagram
+│   │   ├── SequenceDiagram.pdf             # UML Sequence Diagram
+│   │   ├── CollaborationDiagram.pdf        # UML Collaboration Diagram
+│   │   └── deploymentdiagram.pdf           # UML Deployment Diagram
+│   ├── Project_Presentation.pdf            # Pitch Presentation Deck
+│   ├── Prototype Presentation.pdf          # Prototype Evaluation Deck
+│   ├── Final_Report.pdf                    # Final Project Report
+│   ├── Final_Presentation.pdf              # Final Evaluation Deck
+│   ├── gantChart.pdf                       # Project Gantt Chart
 │   └── index.md                            # Documentation homepage
 ├── journals/                               # Team weekly engineering work logs
 ├── project-proposal/                       # LaTeX Academic Proposal
-│   ├── main.pdf                            # Compiled Academic Proposal (PDF)
+│   ├── CampusResourceManagement.pdf        # Compiled Academic Proposal (PDF)
 │   └── main.tex                            # Formal LaTeX Proposal Source
-├── Makefile                                # Build automation for docs
+├── project-report-prototype-stage/         # Prototype Evaluation Report
+├── project-report-final/                   # Final Project Documentation
 ├── mkdocs.yml                              # MkDocs configuration
 └── README.md                               # Project master documentation
 ```
