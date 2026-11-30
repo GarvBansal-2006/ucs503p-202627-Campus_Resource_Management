@@ -142,12 +142,18 @@ npm run dev
 | :--- | :--- | :--- |
 | **Project Proposal Report** | Formal LaTeX project proposal document detailing problem formulation, scope, and technical roadmap | [View Proposal PDF](project-proposal/CampusResourceManagement.pdf) |
 | **Evaluation Presentation Deck** | Evaluation deck with architecture diagrams and workflow proposals | [View Slide Deck PDF](Project_Presentation.pdf) |
-| **Entity-Relationship Diagram** | Database architecture schema | [View ERD PDF](ERDiagram.pdf) |
+| **Entity-Relationship Diagram** | Database architecture schema | [View ERD PDF](diagrams/ERDiagram.pdf) |
 | **Data Flow Diagram (DFD)** | System process decomposition and data verification flow | [View DFD PDF](DataFlowDiagram.pdf) |
-| **UML Use Case Diagram** | Actor boundaries and dependencies for coordinators, faculty, and students | [View Use Case PDF](UseCase.pdf) |
-| **UML Activity Diagram** | Workflow modeling for the automated conflict detection engine | [View Activity PDF](activityDiagram.pdf) |
+| **UML Use Case Diagram** | Actor boundaries and dependencies for coordinators, faculty, and students | [View Use Case PDF](diagrams/UseCase.pdf) |
+| **UML Activity Diagram** | Workflow modeling for the automated conflict detection engine | [View Activity PDF](diagrams/activityDiagram.pdf) |
+| **UML Class Diagram** | Structural domain classes, attributes, methods, and relationships | [View Class Diagram PDF](diagrams/classDiag.pdf) |
+| **UML Sequence Diagram** | Interaction lifecycle between client, API gateway, conflict engine, and database | [View Sequence Diagram PDF](diagrams/SequenceDiagram.pdf) |
+| **UML Collaboration Diagram** | Object interactions and message passing paths across system modules | [View Collaboration Diagram PDF](diagrams/CollaborationDiagram.pdf) |
+| **UML Deployment Diagram** | Physical hardware, cloud nodes (Render/Atlas), and runtime artifacts | [View Deployment Diagram PDF](diagrams/deploymentdiagram.pdf) |
+| **UML / SysML Test Case Diagram** | Hierarchical test suites, verification vectors, and requirements traceability matrix | [View Test Case Diagram PDF](TestCaseDiagram.pdf) |
+| **Test Case Execution Manual** | Step-by-step test execution procedures, inputs, payloads, and expected outcomes | [View Execution Guide PDF](TestCaseExecutionGuide.pdf) |
 | **Prototype Evaluation Report** | Detailed evaluation report of the MVP and backend logic | [View Prototype Report PDF](project-report-prototype-stage/CampusResourceAllocatorPrototypeDocument.pdf) |
-| **Project Gantt Chart** | Automated project schedule and tracking timeline | [View Gantt Chart PDF](GanttChart.pdf) |
+| **Project Gantt Chart** | Automated project schedule and tracking timeline | [View Gantt Chart PDF](gantChart.pdf) |
 
 ---
 

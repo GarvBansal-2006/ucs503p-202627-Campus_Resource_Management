@@ -45,4 +45,12 @@ jobs:
           mkdocs-git-committers-plugin-2                \
           mkdocs-git-authors-plugin                     \
           pymdown-extensions
+      - name: Setup Documentation Directories & Symlinks
+        run: |
+          mkdir -p src
+          rm -rf docs/assets docs/journals docs/project-proposal docs/project-report-prototype-stage
+          ln -s ../assets docs/assets
+          ln -s ../journals docs/journals
+          ln -s ../project-proposal docs/project-proposal
+          ln -s ../project-report-prototype-stage docs/project-report-prototype-stage
       - run: PYTHONPATH=src:$PYTHONPATH mkdocs gh-deploy --force
