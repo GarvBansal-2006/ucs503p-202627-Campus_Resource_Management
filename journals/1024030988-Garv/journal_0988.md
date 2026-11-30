@@ -66,5 +66,13 @@
 ### Week 13 (Nov 3 - Nov 16): Cloud Production Deployment & Notification Lifecycle
 
 * Configured single-service production deployment pipeline on Render (`https://campus-resource-management-aecw.onrender.com`) integrated with MongoDB Atlas.
-* Resolved Express v5 route handling, Vite production asset serving, and React Router root basename routing.
+* Resolved Express route handling, Vite production asset serving, and React Router root basename routing.
 * Added lifecycle filters to automatically turn off outdated notifications on the Student Portal, including purge endpoints.
+
+### Week 15 (Nov 17 - Nov 30): Spatial Collision Engine Fix, 20-Case Verification & CI/CD Pipeline Automation
+
+* Diagnosed and fixed the venue conflict detection logic in `availabilityRoutes.js`, ensuring the 3D spatial recommender consistently computes Euclidean proximities and suggests unoccupied venues during room collisions.
+* Conducted rigorous end-to-end execution of all 20 formal system test cases covering role-based authentication, capacity validations, batch timetable collision guards, alternative venue booking, and admin approval workflows.
+* Re-seeded the MongoDB Atlas production cluster with standardized numbered test accounts (`faculty1@test.edu`, `student1@test.edu`, `admin1@test.edu`) and verified live synchronization on the Render production service.
+* Automated the MkDocs GitHub Actions deployment pipeline (`.github/workflows/mkdocs.yml`), introducing self-healing directory and symlink setup to ensure robust, fault-tolerant GitHub Pages builds.
+

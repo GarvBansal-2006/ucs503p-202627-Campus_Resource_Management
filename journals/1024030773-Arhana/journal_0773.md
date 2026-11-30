@@ -63,8 +63,16 @@
 * Added `FacultyHistory` and `Notifications` components with real-time status badges and alerts.
 * Consolidated application styling into `index.css` and removed redundant CSS files.
 
-### Week 13 (Nov 3 - Nov 16): Production Testing & Student Portal Enhancements
+### Week 14 (Nov 10 - Nov 16): Production Testing & Student Portal Enhancements
 
 * Verified production UI workflows and client bundle routing on the live Render deployment (`https://campus-resource-management-aecw.onrender.com`).
 * Enhanced Student Portal notification view to hide outdated announcements by default with toggleable archive view.
 * Implemented quick-dismiss action buttons on notification cards and audited UI responsiveness.
+
+### Week 15 (Nov 17 - Nov 30): Admin UI Streamlining, UML Organization & End-to-End Verification
+
+* Refactored the Admin Portal sidebar navigation across `AdminLayout.jsx` and dashboard views, removing deprecated navigation items (*Exam Scheduling* and *Settings*) to focus administrative controls on direct scheduling, requests, and venue overrides.
+* Polished the Venue Collision and Alternative Recommendation modal overlays to clearly display 3D proximity tags (e.g. `35m away`, `44m away`), venue capacity thresholds, and one-click booking redirection.
+* Reorganized formal UML architecture deliverables into the structured `docs/diagrams/` repository directory, ensuring clean separation of design models.
+* Performed end-to-end user manual verification across all 20 system test vectors in the browser, validating responsive layouts, conflict notifications, and schedule grid rendering across Faculty, Admin, and Student portals.
+
