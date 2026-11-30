@@ -257,20 +257,46 @@ async function seed() {
 
         // 4. Extract unique rooms and create them
         const uniqueRooms = [...new Set(groupedScheduleData.map(s => s.room))];
+        const roomCoordinatesMap = {
+            'LT101': { x: 10, y: 0, z: 1 },
+            'LT302': { x: 20, y: 0, z: 3 },
+            'LT303': { x: 35, y: 0, z: 3 },
+            'LT401': { x: 10, y: 0, z: 4 },
+            'LT402': { x: 25, y: 0, z: 4 },
+            'LT403': { x: 40, y: 0, z: 4 },
+            'LP104': { x: 80, y: 30, z: 1 },
+            'LP108': { x: 95, y: 30, z: 1 },
+            'L102':  { x: 20, y: 80, z: 1 },
+            'L104':  { x: 35, y: 80, z: 1 },
+            'L105':  { x: 50, y: 80, z: 1 },
+            'L301':  { x: 20, y: 80, z: 3 },
+            'L307':  { x: 35, y: 80, z: 3 },
+            'L308':  { x: 45, y: 80, z: 3 },
+            'L313':  { x: 60, y: 80, z: 3 },
+            'L402':  { x: 25, y: 80, z: 4 },
+            'L408':  { x: 45, y: 80, z: 4 },
+            'L409':  { x: 60, y: 80, z: 4 },
+            'L501':  { x: 30, y: 80, z: 5 },
+            'TBD':   { x: 150, y: 150, z: 1 }
+        };
+
         const roomMap = {}; // roomName -> room ObjectId
         for (const roomName of uniqueRooms) {
             let capacity = 60;
             if (roomName.startsWith('LT')) capacity = 150;
             if (roomName.startsWith('L') && !roomName.startsWith('LT')) capacity = 40;
 
+            const coords = roomCoordinatesMap[roomName] || {
+                x: 50,
+                y: 50,
+                z: parseInt((roomName.match(/\d/) || [1])[0], 10)
+            };
+
             const rm = await Room.create({
                 roomNumber: roomName,
                 type: capacity > 100 ? 'Lecture Hall' : 'Lab',
                 capacity: capacity,
-                coordinates: {
-                    x: Math.floor(Math.random() * 100),
-                    y: Math.floor(Math.random() * 100)
-                }
+                coordinates: coords
             });
             roomMap[roomName] = rm._id;
         }

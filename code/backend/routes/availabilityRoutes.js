@@ -81,12 +81,13 @@ router.post('/check', authenticate, authorize('Faculty', 'Admin'), async (req, r
                     
                     let distance = Math.sqrt(dx*dx + dy*dy);
                     
-                    const z1 = room.coordinates.z || 1;
-                    const z2 = targetRoom.coordinates.z || 1;
+                    const z1 = (room.coordinates && room.coordinates.z) ? room.coordinates.z : parseInt((room.roomNumber.match(/\d/) || [1])[0], 10);
+                    const z2 = (targetRoom.coordinates && targetRoom.coordinates.z) ? targetRoom.coordinates.z : parseInt((targetRoom.roomNumber.match(/\d/) || [1])[0], 10);
                     
                     if (z1 !== z2) {
                         const floorDiff = Math.abs(z1 - z2);
-                        distance = distance + (floorDiff * 10);
+                        // Add 30m penalty as distance to lift when floor changes, plus vertical floor travel
+                        distance = distance + 30 + (floorDiff * 10);
                     }
                     recommendations.push({ 
                         roomNumber: room.roomNumber, 

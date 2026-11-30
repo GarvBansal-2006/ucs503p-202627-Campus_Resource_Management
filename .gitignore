@@ -9,6 +9,10 @@ dist/
 *TestCase*.pdf
 *test_cases*.md
 *VerifiedTestCase*.pdf
+*test_case*
+*Test_Case*
+*.xlsx
+*test_cases*.csv
 
 ## Python.gitignore
 ## ----------------------------------------------------
