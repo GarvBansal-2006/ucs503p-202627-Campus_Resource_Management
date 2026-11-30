@@ -69,7 +69,7 @@
 * Enhanced Student Portal notification view to hide outdated announcements by default with toggleable archive view.
 * Implemented quick-dismiss action buttons on notification cards and audited UI responsiveness.
 
-### Week 15 (Nov 17 - Nov 30): Admin UI Streamlining, UML Organization & End-to-End Verification
+### Week 15 (Nov 24 - Nov 30): Admin UI Streamlining, UML Organization & End-to-End Verification
 
 * Refactored the Admin Portal sidebar navigation across `AdminLayout.jsx` and dashboard views, removing deprecated navigation items (*Exam Scheduling* and *Settings*) to focus administrative controls on direct scheduling, requests, and venue overrides.
 * Polished the Venue Collision and Alternative Recommendation modal overlays to clearly display 3D proximity tags (e.g. `35m away`, `44m away`), venue capacity thresholds, and one-click booking redirection.
