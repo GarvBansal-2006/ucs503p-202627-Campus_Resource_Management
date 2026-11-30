@@ -57,7 +57,7 @@ router.post('/check', authenticate, authorize('Faculty', 'Admin'), async (req, r
         });
 
         if (conflicts.length > 0) {
-            const candidateRooms = roomConflicts.length > 0 && batchConflicts.length === 0 && facultyConflicts.length === 0
+            const candidateRooms = roomConflicts.length > 0
                 ? await Room.find({ capacity: { $gte: validatedActivity.requiredCapacity } })
                 : [];
             const recommendations = [];
@@ -103,12 +103,12 @@ router.post('/check', authenticate, authorize('Faculty', 'Admin'), async (req, r
                 available: false, 
                 conflictActivity: conflicts[0],
                 conflicts,
-                conflictType: batchConflicts.length > 0
-                    ? 'batch'
-                    : facultyConflicts.length > 0
-                        ? 'faculty'
-                        : roomConflicts.length > 0
-                            ? 'room'
+                conflictType: roomConflicts.length > 0
+                    ? 'room'
+                    : batchConflicts.length > 0
+                        ? 'batch'
+                        : facultyConflicts.length > 0
+                            ? 'faculty'
                             : 'schedule',
                 recommendations: topRecommendations
             });
