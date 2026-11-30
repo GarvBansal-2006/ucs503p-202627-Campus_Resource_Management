@@ -1,0 +1,441 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shadows,shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage{titling}
+
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+
+% -----------------------------------------------------
+% Helpers (same conventions as the proposal)
+% -----------------------------------------------------
+\makeatletter
+\newcommand{\BvrSetLabInstructor}[1]{\gdef\Bvr@LabInstructor{#1}}
+\newcommand{\BvrLabInstructorValue}{\Bvr@LabInstructor}
+\makeatother
+
+\pretitle{\begin{center}\bfseries\fontsize{18bp}{18bp}\selectfont}
+\newcommand{\BvrSubtitle}[1]{%
+  \posttitle{\par\end{center}\begin{center}\large#1\end{center}\vskip 0.5em}}
+
+% Highlighted placeholder for values the team must fill from their own runs
+\newcommand{\fillin}[1]{\textcolor{red!70!black}{\textbf{[#1]}}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{UCS503P -- Software Engineering Project}
+\rhead{Final Project Report}
+\cfoot{\thepage}
+
+\title{Conflict Resolution System for a University Campus}
+\BvrSetLabInstructor{Dr. Jeelani Asif}
+\BvrSubtitle{%
+  Final Project Report for UCS503P \\
+  Submitted to: \BvrLabInstructorValue \\ \bfseries
+  Thapar Institute of Engineering and Technology, Patiala}
+
+\author{
+  Arhana Mor, CSED%
+  \thanks{Roll No: \texttt{1024030773}, Email: \texttt{amor\_be24@thapar.edu}}
+  \and
+  Garv Bansal, CSED (Project Lead)%
+  \thanks{Roll No: \texttt{1024030988}, Email: \texttt{gbansal\_be24@thapar.edu}}
+}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+\noindent Campus lecture halls and laboratories are routinely reallocated for placement examinations, orientations and other institutional events, often without timely notice to the affected batches and faculty. This report presents the final outcome of the \emph{Campus Resource Management} project: a deployed, web-based platform that combines a venue booking portal, a deterministic conflict detection engine, a rule-based alternative venue recommender, a coordinator-driven resolution workflow and automated notifications. The system is built as a three-tier application (React + Vite, Node.js + Express, MongoDB Atlas) and is publicly hosted on Render. We describe the design, implementation, testing and deployment of the system, compare the delivered product against the original proposal and the mid-semester report, and outline future work.
+\end{abstract}
+
+\noindent\textbf{Live deployment:} \url{https://campus-resource-management-aecw.onrender.com}
+
+\tableofcontents
+\newpage
+
+% =====================================================
+\section{Introduction}
+\subsection{Background and Context}
+In a modern university, campus venues are frequently reallocated for placements, orientations, examinations and other institutional events. Short-notice changes make it hard to inform affected students and faculty promptly. Conventional booking approaches rely on emails and manual coordination, which leads to double bookings, delayed notifications, inefficient use of rooms and last-minute class cancellations.
+
+A representative example is the placement examination season: campus resources used by pre-final and final-year students can remain occupied until 8~PM, clashing with scheduled laboratory sessions. Many such disruptions can be avoided by intelligently relocating the displaced session, for instance to an available classroom in Blocks D, E or F.
+\subsection{Proposed Solution}
+To address these challenges, this project presents the Conflict Resolution System for a University Campus, an automated platform for venue booking, conflict detection and resolution. Through a venue booking portal, faculty coordinators submit requests specifying the required venue, capacity, time slot and affected student batches. A conflict detection engine validates each request against existing bookings and batch timetables, and raises an alert when a collision or double booking is found.
+
+When a requested venue is occupied, the system evaluates available rooms against the specified constraints and recommends suitable alternatives. These are ranked by physical proximity, calculated as the three-dimensional Euclidean distance between venues across campus blocks, so that relocation causes as little inconvenience as possible. Administrators review conflicting requests in a centralised approval queue, examine student rosters, and approve or reject allocations with remarks. Affected students and faculty are notified when an activity is scheduled, relocated or modified, and students can view a personalised timetable with conflict alerts.
+
+The platform follows a three-tier web architecture, with a React and Vite frontend, a Node.js and Express backend, and a MongoDB Atlas database, and is deployed on Render. Its effectiveness is assessed on four measures: the validity of alternative recommendations (target of at least 95 percent), the proximity of recommended venues, the proportion of detected conflicts for which a feasible alternative is offered, and the delivery rate of notifications. Through these capabilities, the system aims to reduce manual effort, minimise class disruptions and make better use of campus resources.
+
+\subsection{Problem Statement}
+Manual venue allocation and conflict resolution are time-consuming, error-prone and difficult to scale. The main operational pain points identified in the proposal were:
+\begin{itemize}[leftmargin=0.7cm]
+    \item \textbf{Delayed conflict notification:} faculty and students are informed late, or not at all, when a room is preempted.
+    \item \textbf{No alternative venue recommendations:} replacement rooms are not systematically identified by capacity, availability or facilities.
+    \item \textbf{Manual, communication-dependent workflow:} changes depend on emails and ad-hoc coordination.
+    \item \textbf{Limited allocation transparency:} no central view of availability, changes and conflict status.
+\end{itemize}
+
+\subsection{Project Objectives}
+\begin{enumerate}[leftmargin=0.7cm]
+    \item \textbf{Venue booking:} a centralized portal to request venues by capacity, facilities, activity type and time slot.
+    \item \textbf{Conflict detection:} detect double bookings and scheduling conflicts during booking validation.
+    \item \textbf{Alternative venue recommendation:} identify and rank feasible alternatives.
+    \item \textbf{Conflict resolution:} provide rule-based options for relocating or rescheduling the lower-priority activity.
+    \item \textbf{Notifications:} notify affected students and faculty automatically when an activity is relocated, suspended or modified.
+\end{enumerate}
+
+\subsection{Scope of this Report}
+This report covers the complete project lifecycle. The proposal (August 2026) set the plan, the mid-semester report covered the booking, conflict detection and recommendation prototype, and this final report additionally covers authentication with role-based access, notifications, and cloud deployment.
+
+% =====================================================
+\section{System Design}
+\subsection{Architecture}
+The platform follows a standard three-tier architecture that decouples interaction, logic and storage (Figure~\ref{fig:arch}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=3pt,align=center,minimum width=6.4cm,minimum height=1.0cm,font=\small,drop shadow},
+  arr/.style={-{Stealth[length=2.5mm]},thick},
+  lab/.style={font=\scriptsize,fill=white,inner sep=1.5pt}]
+\node[box,fill=blue!10] (fe) {\textbf{Frontend -- React + Vite}\\Booking form $\bullet$ Conflict view $\bullet$ Notices};
+\node[box,fill=blue!10,below=1.1cm of fe] (api) {\textbf{Backend API -- Node.js + Express}\\JWT auth $\bullet$ RBAC $\bullet$ REST routes};
+\node[box,fill=yellow!20,below left=1.1cm and -1.2cm of api,minimum width=5.2cm] (cd) {\textbf{Conflict Detection}\\Overlap check $\bullet$ Constraints};
+\node[box,fill=red!10,below right=1.1cm and -1.2cm of api,minimum width=5.2cm] (rec) {\textbf{Recommendation Engine}\\Filter $\bullet$ Rank};
+\node[box,fill=green!12,below=3.4cm of api] (db) {\textbf{MongoDB Atlas (Mongoose)}\\Activities $\bullet$ Rooms $\bullet$ Users $\bullet$ Notifications};
+\draw[arr] (fe) -- node[lab,right]{HTTPS / JSON} (api);
+\draw[arr] (api) -- (cd);
+\draw[arr] (api) -- (rec);
+\draw[arr] (cd) -- (rec) node[midway,lab,above]{conflict};
+\draw[arr] (cd) -- (db);
+\draw[arr] (rec) -- (db);
+\end{tikzpicture}
+\caption{High-level three-tier architecture of the platform.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Technology Stack}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Layer} & \textbf{Technology} \\
+\midrule
+Frontend & React, Vite, CSS (responsive) \\
+Backend & Node.js (v18+), Express.js REST API \\
+Database & MongoDB Atlas with Mongoose schemas \\
+Authentication & JSON Web Tokens (JWT) with role-based access \\
+Hosting & Render (single Node.js service serving the built React bundle) \\
+Documentation & MkDocs site, LaTeX reports, Git \\
+\bottomrule
+\end{tabular}
+\caption{Technology stack.}
+\end{table}
+
+\subsection{Data Model}
+Three Mongoose models underpin the system: \textbf{Room} (venue identity, capacity, facilities and location), \textbf{Activity} (a booking: title, type, venue, time slot, batch, responsible faculty, priority and status) and \textbf{User} (credentials and role). Notification events and resolution history are recorded with timestamps so that every booking, conflict, recommendation and resolution can be audited, as committed to in the proposal's risk plan.
+
+\subsection{Repository Structure}
+\begin{itemize}[leftmargin=0.7cm]
+    \item \texttt{code/backend/} -- Express server, \texttt{models/}, \texttt{routes/}, \texttt{index.js}.
+    \item \texttt{code/frontend/} -- React + Vite application (\texttt{src/}, \texttt{public/}).
+    \item \texttt{docs/} -- MkDocs source, presentation and UML use-case diagram.
+    \item \texttt{journals/} -- weekly team engineering logs.
+    \item \texttt{project-proposal/} -- LaTeX proposal source and PDF.
+\end{itemize}
+
+% =====================================================
+\section{Implementation}
+\subsection{Venue Booking Portal}
+Timetable coordinators submit requests specifying required capacity, facilities (projectors, computers, etc.), time slot and activity type (lecture, placement examination, orientation). A coordinator may also name a preferred room directly (e.g.\ LT402). The backend validates the request and checks availability before any record is stored.
+
+\subsection{Automated Conflict Detection}
+Conflict detection is deterministic: a request conflicts with an existing booking when it targets the same venue and the time intervals overlap. Mandatory constraints (capacity and facilities) are validated alongside. When a conflict is found, the system returns the conflicting activity together with its expected occupancy, required resources and responsible faculty or supervisor, so the coordinator can decide with full context.
+
+\subsection{Alternative Venue Recommendation}
+Recommendations follow the rule-based approach set out in the proposal:
+\begin{enumerate}[leftmargin=0.7cm]
+    \item \textbf{Filter:} keep only rooms that satisfy capacity, required facilities and are free for the requested slot.
+    \item \textbf{Rank:} rank unoccupied rooms above occupied ones, preferring closer venues and tighter capacity fit.
+    \item \textbf{Relax:} if no suitable room is free, show relaxed alternatives (greater distance or fewer resources) while preserving essential constraints.
+    \item \textbf{Present:} show the top-ranked options; the system never relocates or cancels automatically.
+\end{enumerate}
+
+\subsection{Conflict Resolution Workflow}
+The end-to-end flow is shown in Figure~\ref{fig:flow}. The coordinator decides which activity keeps the venue (based on priority, timing and resource needs), then picks an alternative venue for the displaced activity or cancels/reschedules it. The resolution is recorded and triggers notifications.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.55cm,
+  st/.style={draw,rounded corners=3pt,align=center,minimum width=4.6cm,minimum height=0.8cm,font=\small,fill=blue!8},
+  dc/.style={draw,diamond,aspect=2.6,align=center,font=\small,fill=yellow!20,inner sep=1pt},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+\node[st] (a) {Coordinator submits booking request};
+\node[st,below=of a] (b) {Match venues against requirements};
+\node[dc,below=of b] (c) {Conflict?};
+\node[st,below left=0.7cm and 0.2cm of c,xshift=-1.2cm,fill=green!12] (n) {Rank \& confirm venue};
+\node[st,below right=0.7cm and 0.2cm of c,xshift=1.2cm,fill=red!10] (y) {Show conflict details\\and alternatives};
+\node[st,below=1.9cm of c] (r) {Coordinator selects venue / resolution};
+\node[st,below=of r] (u) {Update booking and allocation records};
+\node[st,below=of u,fill=green!12] (nt) {Notify affected students and faculty};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c);
+\draw[arr] (c)-|node[above,font=\scriptsize,pos=0.2]{No}(n);
+\draw[arr] (c)-|node[above,font=\scriptsize,pos=0.2]{Yes}(y);
+\draw[arr] (n)|-(r); \draw[arr] (y)|-(r);
+\draw[arr] (r)--(u); \draw[arr] (u)--(nt);
+\end{tikzpicture}
+\caption{Conflict-to-resolution workflow.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Authentication and Role-Based Access}
+Access is token-based (JWT). Only authorized coordinators can create, modify, relocate or cancel bookings; students and faculty have read-only access to relevant announcements and schedule changes. Secrets such as \texttt{MONGO\_URI} and \texttt{JWT\_SECRET} are supplied through environment variables rather than committed to the repository.
+
+\subsection{Notifications and Announcements}
+When an activity is relocated, suspended or modified, the system records a notification event for each affected user and publishes the change as an announcement, so students and faculty see the update without relying on email chains.
+
+% =====================================================
+\clearpage
+\section{UML Diagrams:}
+This section is dedicated to understanding the system architecture and functioning by the means of Unified Modeling Language (UML) Diagrams.
+\subsection{Data Flow Diagram}
+\begin{figure}[htbp]
+    \centering
+  \includegraphics[width=0.8\textwidth]{diagrams/DataFlowDiagram.pdf}
+    \caption{Data Flow Diagram}
+    \label{fig:dataflow}
+\end{figure}
+
+This multi-level Data Flow Diagram (DFD) illustrates the Campus Resource Allocator system across three tiers. Level 0 outlines high-level data exchanges between the central system, Timetable Coordinator, Faculty, and Students. Level 1 decomposes operations into five database-linked processes (authentication, validation, 3D conflict detection, resolution, and notifications), while Level 2 details administrative conflict resolution.
+%-----------------
+\clearpage
+\subsection{Activity Diagram}
+\begin{figure}[htbp]
+    \centering
+  \includegraphics[width=0.8\textwidth]{diagrams/activityDiagram.pdf}
+    \caption{Activity Diagram}
+    \label{fig:activity}
+\end{figure}
+\newline
+This Activity Diagram illustrates the end-to-end venue booking and conflict resolution workflow within the Campus Resource Allocator system. The process begins when a user enters booking requirements, specifically : capacity, facilities, activity type, and time slot. Once validated, the system queries existing bookings for that venue and time slot to detect scheduling collisions. If no conflict exists, the booking is approved, saved to MongoDB, and confirmed to faculty and affected student batches. However, if a collision is detected, the request is flagged as pending, and the system queries available campus venues, filters them by capacity, and ranks alternatives by ascending 3D Euclidean distance from the original room. Finally, an Admin Coordinator reviews these ranked options and resolves the conflict by shifting the existing class to the nearest venue, force-scheduling the high-priority event, or rejecting the request, concluding with automated notifications.
+
+\clearpage
+
+\subsection{Class Diagram}
+\begin{figure}[htbp]
+    \centering
+  \includegraphics[width=0.8\textwidth]{diagrams/classDiag.pdf}
+    \caption{Class Diagram}
+    \label{fig:classDiag}
+\end{figure}
+\newline
+This UML Class Diagram illustrates the object-oriented architecture of the Campus Resource Allocator system, structured around the Boundary-Control-Entity (BCE) design pattern. At the boundary layer, three user interface views (StudentDashboardView, AdminDashboardView, and FacultyDashboardView) communicate via REST APIs with three core controller classes. AuthController manages user authentication, role detection, and notification retrieval, while AvailabilityController handles venue availability checks, booking submissions, and 3D spatial alternative room recommendations. AdminController oversees administrative workflows, including dashboard statistics, conflict resolution, force-scheduling, and activity modifications. At the persistence layer, these controllers interact with four primary entities (User, Room, Activity, and Notification) alongside an embedded Coordinates value object. The data model defines clear structural relationships: a User receives multiple notifications and requests or teaches multiple activities, while each Room embeds 3D coordinates for distance calculations and hosts zero or more scheduled activities.
+
+
+\clearpage
+
+\subsection{Collaboration Diagram}
+\begin{figure}[htbp]
+    \centering
+  \includegraphics[width=0.8\textwidth]{diagrams/collaboration.jpg}
+    \caption{Collaboration Diagram}
+    \label{fig:colabDiag}
+\end{figure}
+\newline
+This Collaboration Diagram illustrates the structural interactions and numbered message flows among system objects in the Campus Resource Allocator. The workflow begins with Member objects authenticating through the Campus Resource Allocator system, which validates credentials via the AvailabilityController. Next, Faculty, Students, and the Time Table Coordinator interact with the AvailabilityController to submit booking requests, view booking statuses, and manage timetable updates. The AvailabilityController queries the Room Database to check room availability, capacity, and time constraints. When a room is available, the request proceeds to Activity/Booking, which verifies availability with the database and displays a booking confirmation to the Time Table Coordinator. Conversely, when a room is unavailable, the request routes to the Admin Controller, which queries the Room Database to find and suggest alternative rooms through Activity/Booking. Finally, Activity/Booking updates records in the Room Database and triggers the Notification object to send alerts to Faculty and Students.
+
+\clearpage
+
+\subsection{Entity Relationship Diagram}
+\begin{figure}[htbp]
+    \centering
+  \includegraphics[width=0.8\textwidth]{diagrams/ERDiagram.pdf}
+    \caption{ER Diagram}
+    \label{fig:ERDiag}
+\end{figure}
+\newline
+
+This Entity-Relationship (ER) Diagram models the database schema for the Campus Resource Allocator system, defining five core entities and their structural relationships. The User entity is characterized by a primary key (userId), email, userType, and a composite name attribute consisting of firstName and lastName. Similarly, the Coordinator entity includes coordinatorId, email, department, and a composite name attribute. The Room entity is defined by roomId, roomNumber, roomType, capacity, location, facilities, and status. At the center of the schema, the Booking entity links these components through one-to-many relationships: a single User makes multiple bookings, a single Room is booked in multiple bookings, and a single Coordinator oversees multiple bookings. Finally, the Booking entity triggers the Notification entity, which tracks system alerts using notificationId, message, date, and status.
+\clearpage
+
+\subsection{Sequence Diagram}
+\begin{figure}[htbp]
+    \centering
+  \includegraphics[width=0.8\textwidth]{diagrams/SequenceDiagram.jpg}
+    \caption{Sequence Diagram}
+    \label{fig:SeqDiag}
+\end{figure}
+\newline
+\newline
+This Sequence Diagram illustrates the chronological message exchanges among 
+system actors (Faculty, Student, and Time Table Coordinator) and internal components (AuthController, AvailabilityController, Room Database, and Activity Booking) during the venue reservation lifecycle. The workflow begins with users submitting credentials to AuthController for verification and login access. Next, Faculty submits a booking request specifying capacity, facilities, activity type, date, and time to AvailabilityController, which queries Room Database for available venues. The interaction then splits into two conditional paths. Under the Room Available path, matching rooms are returned in ranked order, allowing Faculty to select a venue and trigger an Activity Booking request that is approved by the Time Table Coordinator and confirmed to the user. Under the Not Available path, the system suggests rooms occupied by lower-priority activities, prompting the Time Table Coordinator to cancel or reassign a conflicting session and update room statuses in the database. Finally, automated update notifications are dispatched to all affected users.
+
+
+\clearpage
+
+\subsection{Use Case Diagram}
+\begin{figure}[htbp]
+    \centering
+  \includegraphics[width=0.8\textwidth]{diagrams/UseCase.pdf}
+    \caption{Use Case Diagram}
+    \label{fig:usecase}
+\end{figure}
+\newline
+
+This Diagram illustrates the functional requirements and user interactions across three primary actors: Timetable Coordinator, Faculty Member, and Student. The Timetable Coordinator manages administrative scheduling tasks, including Preempt Booking, Inspect Venue Timetable Calendar, and Resolve Scheduling Conflicts. The Faculty Member interacts with the system to Check Room Availability, Track personal Booking History, and Submit Booking Request, which automatically includes Validate Room Capacity and Detect Double Booking/Collision checks. Additionally, Faculty Members receive schedule change alerts via Receive Schedule Change Notification. Finally, the Student actor accesses the system to View Daily Timetable and Venues.
+
+\subsection{Deployment Diagram}
+\begin{figure}[htbp]
+    \centering
+  \includegraphics[width=0.8\textwidth]{diagrams/deploymentdiagram.pdf}
+    \caption{Deployment Diagram}
+    \label{fig:deployDiag}
+\end{figure}
+\newline
+
+This Deployment Diagram illustrates the three-tier physical architecture and runtime deployment topology of the Campus Resource Allocator system. At the client tier, a User/PC/Browser device node hosts the frontend React+Vite Web App, which serves as the primary interface for end users. This client tier communicates over HTTPS with the middle-tier Application Server execution environment. The Application Server runs a Node.js+Express.js API server that encapsulates the core Business Logic (Services) and exposes RESTful API Endpoints to process incoming requests, handle authentication, and execute scheduling workflows. At the data tier, the Application Server connects via TCP to a dedicated Server Database node. This backend node houses a MongoDB Database Server managing the persistent Database artifact, which stores all room specifications, user records, and booking data.
+\clearpage
+
+\section{Testing and Evaluation}
+\subsection{Testing Methodology}
+\begin{enumerate}[leftmargin=0.7cm]
+    \item \textbf{Unit testing:} booking validation, conflict detection, constraint checking and recommendation logic.
+    \item \textbf{Integration testing:} REST endpoints for booking, conflict detection, recommendation and schedule updates against MongoDB.
+    \item \textbf{System testing:} complete booking-to-resolution workflows across varied capacities, facilities and time slots.
+\end{enumerate}
+
+\subsection{Functional Results}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Capability} & \textbf{Result} \\
+\midrule
+Venue availability checking & Successful \\
+Double-booking detection & Successful \\
+Capacity constraint validation & Successful \\
+Facility constraint validation & Successful \\
+Alternative venue recommendation & Successful \\
+Conflict resolution workflow & Successful \\
+Notification generation & Successful \\
+Role-based access control & Successful \\
+\bottomrule
+\end{tabular}
+\caption{Functional evaluation of the final system.}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+  \includegraphics[width=0.8\textwidth]{testCase.jpg}
+    \caption{Testing steps and results}
+    \label{fig:test}
+\end{figure}
+\newline
+
+
+
+
+\subsection{Quantitative Metrics}
+The proposal defined measurable targets. The ``Measured'' column must be filled from the team's own test runs; no figures are asserted here without data.
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{4.1cm}p{2.7cm}p{3.1cm}c@{}}
+\toprule
+\textbf{Metric} & \textbf{Target} & \textbf{How verified} & \textbf{Measured} \\
+\midrule
+Alternative Recommendation Validity & $\geq 95\%$ & Recommendations checked against bookings and room data & \fillin{\_\_\%} \\
+Recommendation Proximity & Minimum distance & Distance to original venue using campus coordinates & \fillin{avg} \\
+Conflict Resolution Coverage & High & Share of conflicts with $\geq 1$ feasible alternative & \fillin{\_\_\%} \\
+Notification Delivery Rate & $\approx 100\%$ & Notification events recorded per affected user & \fillin{\_\_\%} \\
+Workflow Efficiency & Fewer manual steps & Coordinator actions to resolve a conflict & \fillin{n} \\
+\bottomrule
+\end{tabular}
+\caption{Evaluation metrics: targets from the proposal and measured values.}
+\end{table}
+
+\subsection{Pilot Validation}
+The proposal planned a pilot with one coordinator, one affected lecturer and 10--15 students. Record the outcome here: \fillin{pilot date, participants, observations, issues found}.
+
+\subsection{Analysis}
+The system reliably detects double bookings and validates requests against capacity, facilities, availability and activity type. The principal engineering challenge was producing useful alternatives during conflicts; it was addressed by constraint-based filtering followed by rule-based ranking, with relaxation only when no strict match exists. Keeping the coordinator as the final decision-maker preserved human control over priority decisions.
+
+% =====================================================
+\section{Deployment}
+The application is deployed as a single Render service in which the Express backend also serves the production React/Vite bundle, backed by a MongoDB Atlas cluster with connection pooling and replication. Local setup requires Node.js $\geq$ 18, npm $\geq$ 9 and a MongoDB instance; the backend reads \texttt{MONGO\_URI} and \texttt{JWT\_SECRET} from \texttt{.env}, and the frontend optionally reads \texttt{VITE\_API\_URL}.
+
+\begin{itemize}[leftmargin=0.7cm]
+    \item \textbf{Live application:} \url{https://campus-resource-management-aecw.onrender.com}
+    \item \textbf{Documentation site:} built with MkDocs via \texttt{make docs}, served locally at \url{http://127.0.0.1:8000/}.
+\end{itemize}
+
+% =====================================================
+\section{Comparison with the Proposal}
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{4.2cm}p{4.6cm}p{5.4cm}@{}}
+\toprule
+\textbf{Item} & \textbf{Proposal} & \textbf{Delivered} \\
+\midrule
+Booking form + conflict detection & Initial deliverable & Delivered \\
+Post-conflict recommendations & Unoccupied rooms only & Delivered, with ranked results \\
+Public announcements & Initial deliverable & Delivered \\
+Proximity-aware ranking & Subsequent deliverable & Included in ranking \\
+In-app notifications & Subsequent deliverable & Delivered \\
+Authenticated access & Subsequent deliverable & JWT with role-based access \\
+Database & Managed relational DB & MongoDB Atlas (document store) \\
+CI/CD to staging & Automated build and test & \fillin{state what was actually set up} \\
+\bottomrule
+\end{tabular}
+\caption{Planned versus delivered scope.}
+\end{table}
+
+\noindent The database choice changed from the proposed relational store to MongoDB. This suited the flexible, nested activity and facility data and the managed Atlas hosting, and the three-tier decoupling and stateless API goals were unaffected.
+
+% =====================================================
+\section{Challenges and Lessons Learned}
+\begin{itemize}[leftmargin=0.7cm]
+    \item \textbf{Generating useful alternatives under tight constraints:} solved with strict filtering plus a controlled relaxation step.
+    \item \textbf{Concurrent bookings:} availability must stay consistent when several coordinators act at once; conflict checks are performed server-side at write time.
+    \item \textbf{Early deployment:} deploying early surfaced environment and configuration issues sooner, as the risk plan anticipated.
+    \item \textbf{Clear state transitions:} defining booking and resolution states up front made evaluation and notification logic simpler.
+\end{itemize}
+
+% =====================================================
+\section{Conclusion and Future Work}
+The project delivers a deployed platform that turns the previously manual conflict-to-resolution process into a guided, auditable workflow: bookings are validated, conflicts are detected immediately with full context, feasible alternatives are ranked, and affected users are informed automatically.
+
+\textbf{Future work:}
+\begin{enumerate}[leftmargin=0.7cm]
+    \item Weighted ranking combining proximity, utilization, capacity fit and facility match.
+    \item External notification channels (email, push) beyond in-app delivery.
+    \item Calendar import/export and bulk timetable upload.
+    \item Analytics on room utilization and conflict frequency.
+    \item Automated load and concurrency testing at campus scale.
+\end{enumerate}
+
+\section*{Acknowledgements}
+We thank Dr.\ Jeelani Asif for his supervision and guidance throughout UCS503P.
+
+\begin{thebibliography}{9}
+\bibitem{node} OpenJS Foundation, ``Node.js Documentation,'' 2026. \url{https://nodejs.org/docs/latest/api/}
+\bibitem{express} Express.js, ``Express -- Node.js Web Application Framework,'' 2026. \url{https://expressjs.com/}
+\bibitem{react} Meta Platforms, Inc., ``React Documentation,'' 2026. \url{https://react.dev/learn}
+\bibitem{mongo} MongoDB Inc., ``MongoDB Documentation,'' 2026. \url{https://www.mongodb.com/docs/manual/}
+\bibitem{mongoose} Automattic, ``Mongoose Documentation,'' 2026. \url{https://mongoosejs.com/docs/guide.html}
+\bibitem{vite} Vite Team, ``Vite Documentation,'' 2026. \url{https://vite.dev/guide/}
+\end{thebibliography}
+
+\end{document}
