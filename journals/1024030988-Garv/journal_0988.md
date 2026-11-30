@@ -69,7 +69,7 @@
 * Resolved Express route handling, Vite production asset serving, and React Router root basename routing.
 * Added lifecycle filters to automatically turn off outdated notifications on the Student Portal, including purge endpoints.
 
-### Week 15 (Nov 17 - Nov 30): Spatial Collision Engine Fix, 20-Case Verification & CI/CD Pipeline Automation
+### Week 15 (Nov 24 - Nov 30): Spatial Collision Engine Fix, 20-Case Verification & CI/CD Pipeline Automation
 
 * Diagnosed and fixed the venue conflict detection logic in `availabilityRoutes.js`, ensuring the 3D spatial recommender consistently computes Euclidean proximities and suggests unoccupied venues during room collisions.
 * Conducted rigorous end-to-end execution of all 20 formal system test cases covering role-based authentication, capacity validations, batch timetable collision guards, alternative venue booking, and admin approval workflows.
