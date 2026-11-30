@@ -70,6 +70,12 @@ jobs:
                       shutil.copyfile(c, "docs/Final_Report.pdf")
                       break
 
+          if not os.path.exists("docs/gantChart.pdf"):
+              for c in glob.glob("docs/*gant*.pdf") + glob.glob("docs/*Gantt*.pdf"):
+                  if os.path.exists(c) and c != "docs/gantChart.pdf":
+                      shutil.copyfile(c, "docs/gantChart.pdf")
+                      break
+
           if not os.path.exists("docs/Final_Presentation.pdf"):
               for c in glob.glob("docs/*[Ff]inal*[Pp]resentation*.pdf") + glob.glob("docs/*[Ff]inal*[Ss]lides*.pdf"):
                   if os.path.exists(c) and c != "docs/Final_Presentation.pdf":

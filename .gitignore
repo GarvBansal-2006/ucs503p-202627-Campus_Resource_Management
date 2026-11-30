@@ -15,6 +15,8 @@ dist/
 *test_cases*.csv
 !docs/Test_Cases.csv
 !docs/*.csv
+!docs/*.xlsx
+!docs/simple-gantt-chart_ms.xlsx
 
 ## Python.gitignore
 ## ----------------------------------------------------
