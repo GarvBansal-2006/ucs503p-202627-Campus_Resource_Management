@@ -13,6 +13,8 @@ dist/
 *Test_Case*
 *.xlsx
 *test_cases*.csv
+!docs/Test_Cases.csv
+!docs/*.csv
 
 ## Python.gitignore
 ## ----------------------------------------------------

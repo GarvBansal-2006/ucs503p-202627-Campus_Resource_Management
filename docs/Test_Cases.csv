@@ -1,0 +1,94 @@
+,,,,,,,,,,
+Campus Resource Allocator,,,,,,,,,,
+,,,,,,,,,,
+Project name,Campus Resource Allocator,Class / roll no.,"3C54 / 1024030988, 1024030773",App version,1.0.0,Environment,Web Browser (Chrome / Edge),Execution date,30-11-2026,
+,,,,,,,,,,
+,,,,,,,,,,
+Test case ID,Module,Scenario / objective,Test type,Preconditions,Test data,Test steps,Expected result,Actual result,Status,Priority
+1,Login,Log in as Faculty and get redirected to the Faculty Booking page,Positive,Website is open at Login page. Account faculty1@test.edu exists in database.,"Email: faculty1@test.edu
+Password: password","1. Open the website login page.
+2. Enter email faculty1@test.edu.
+3. Enter password 'password'.
+4. Click the 'Sign In' button.
+5. Check which page opens.",Login succeeds. User is recognized as Faculty and automatically redirected to the Faculty Booking page (/faculty). Top bar shows 'Faculty Booking' link.,Logged in successfully and redirected to /faculty dashboard.,Pass,High
+2,Room Booking,Stop booking when batch strength is greater than room seats,Negative,Logged in as Faculty on /faculty. Lab L408 has only 40 seats.,"Room: L408 (Capacity: 40)
+Batch: Multiple batches selected (85 students)
+Time: 10:00 AM - 11:40 AM","1. Open the Faculty Booking page.
+2. Select room L408 from the dropdown.
+3. Select batches totaling 85 students.
+4. Pick date and time slot.
+5. Click 'Check Availability'.",System blocks booking and shows error: 'Batch strength exceeds venue capacity (85 > 40)'. No booking request is created.,Error message displayed showing capacity overflow. Booking blocked.,Pass,High
+3,Conflict Resolution,Catch time slot collision and suggest nearest free rooms,Boundary,Room LT302 has a class on Tuesday 09:40 - 10:30. Nearby rooms LT303 and LP104 are vacant.,"Room: LT302
+Day: Tuesday
+Requested Slot: 10:00 AM - 11:00 AM (Clashes 10:00 - 10:30)
+Batch: 3c51 (70 students)","1. Go to Faculty Booking page.
+2. Try to book LT302 on Tuesday from 10:00 to 11:00.
+3. Click 'Check Availability'.
+4. Check the clash warning.
+5. Look at the suggested alternative rooms.","System flags a time conflict. It suggests nearest empty rooms meeting capacity, with same-floor room LT303 (15m away) ranked as Best Match.",Clash detected immediately. Same-floor room LT303 is recommended as Best Match at 15m away.,Pass,High
+4,Login,Log in as Student and verify student timetable loads,Positive,Logged out at Login page. Account student1@test.edu exists.,"Email: student1@test.edu
+Password: password","1. Go to Login page.
+2. Type student1@test.edu and password.
+3. Click 'Sign In'.
+4. Verify redirection URL.
+5. Check if daily class schedule appears.",Student logs in and is taken directly to Student Portal (/student). Their batch timetable is displayed on screen.,Redirected to /student and daily timetable for batch 3c51 loaded.,Pass,High
+5,Login,Show error message when user enters wrong password,Negative,Account faculty1@test.edu exists.,"Email: faculty1@test.edu
+Password: wrongpass123","1. Open the Login page.
+2. Enter faculty1@test.edu.
+3. Enter wrong password 'wrongpass123'.
+4. Click 'Sign In'.
+5. Check error message.","Login fails. Red banner shows ""The password you've entered is incorrect."" User stays on Login page.","Login rejected with exact message ""The password you've entered is incorrect.""",Pass,High
+6,Login,Show error message when entering an email that does not exist,Negative,Email ghostuser@test.edu is not registered in the system.,"Email: ghostuser@test.edu
+Password: password","1. Open the Login page.
+2. Type unregistered email ghostuser@test.edu.
+3. Type any password.
+4. Click 'Sign In'.
+5. Check screen for error.","Login is rejected. Red banner displays: ""The email address you entered isn't connected to an account.""","Error banner displayed: ""The email address you entered isn't connected to an account.""",Pass,High
+7,Authentication,Log out and return safely to the Login page,Positive,User is currently logged in.,"User: Active faculty or student session
+Action: Click red 'Logout' button","1. Check that top navigation bar is visible.
+2. Click the red 'Logout' button in top-right corner.
+3. Verify stored login session is cleared.
+4. Check that page redirects to Login screen.",User session is cleared. Top navigation bar disappears and user is taken back to the Login form.,Session cleared from storage and Login screen displayed.,Pass,Medium
+8,Security,Block student from opening Admin pages by typing URL,Negative,Logged in as student1@test.edu.,"User: Student
+Direct URL: /adminHomePage","1. Log in as a student.
+2. Type '/adminHomePage' into browser URL bar and hit Enter.
+3. Check where the browser goes.",Access denied. Route guard prevents student from loading Admin Home and redirects back to /student.,Admin page was blocked and student was redirected back to /student.,Pass,High
+9,Room Booking,Book an empty room when there is no schedule clash,Positive,Faculty logged in. Room LT303 is vacant on Friday 17:10 - 18:00.,"Room: LT303
+Date: Friday
+Time: 17:10 - 18:00
+Title: Seminar on AI
+Batch: 3c51","1. Open Faculty Booking page.
+2. Select venue LT303 and Friday evening time slot.
+3. Enter title 'Seminar on AI' and select batch 3c51.
+4. Click 'Submit Booking Request'.
+5. Check confirmation message.",Booking goes through successfully. Green confirmation appears and request is logged.,Booking created successfully without conflict.,Pass,Medium
+10,Faculty History,View all previous booking requests and their approval status,Positive,Faculty has submitted booking requests.,"User: faculty1@test.edu
+Page: /faculty/history","1. Log in as Faculty.
+2. Click 'View Booking History' or go to /faculty/history.
+3. Check the list of bookings shown on screen.","Table shows all past and pending booking requests with Room, Date, Time, Title, and Status (Pending/Approved).",History table loaded with previous booking requests and status badges.,Pass,Medium
+11,Conflict Resolution,Do not suggest rooms that are already occupied by another class,Boundary,Clash happens in LT302. Room LP102 has enough seats but is busy with a class. Room LP104 is completely empty.,"Time: Tuesday 09:40 - 10:30
+Busy Room: LP102
+Empty Room: LP104","1. Trigger clash in LT302.
+2. Check the list of suggested alternative rooms.
+3. Verify whether LP102 is shown.",Busy room LP102 is excluded. Only genuinely free room LP104 is suggested in the recommendation list.,LP102 was filtered out. Only free room LP104 was recommended.,Pass,High
+12,Admin Requests,Admin moves a clashing class to a recommended empty room,Positive,Admin logged in on /admin/requests. Conflicting request is waiting in queue.,"Request: Clashing lecture in LT302
+New Room: Recommended free room LP104","1. Open Admin Requests at /admin/requests.
+2. Find the clashing booking and click 'Resolve Conflict'.
+3. Select 'Shift to LP104'.
+4. Click 'Confirm Reallocation'.",Class is moved to LP104. Status changes to Resolved/Approved and timetable updates with no clash.,Class shifted to LP104 without double booking.,Pass,High
+13,Admin Booking,Admin force-schedules an urgent exam by overriding an existing lecture,Positive,Admin logged in at /admin/booking. Hall LT302 has a normal lecture.,"Event: Placement Drive Exam
+Room: LT302
+Option: Force Schedule & Override","1. Open Admin Booking (/admin/booking).
+2. Select LT302 for the Placement Exam.
+3. Conflict alert shows regular lecture exists.
+4. Select 'Force Schedule / Priority Override' and confirm.",Placement Exam is booked in LT302. The regular lecture is displaced and queued for rescheduling.,Priority booking placed in LT302 and clashing lecture flagged for relocation.,Pass,High
+14,Notifications,Send an alert to students when their lecture room is changed,Positive,Admin reallocates batch 3c51 class from LT302 to LP104.,"Batch: 3c51
+User: student1@test.edu","1. Admin reallocates batch 3c51 class to LP104.
+2. Log in as student1@test.edu (batch 3c51).
+3. Check the notification bell icon at the top of the portal.
+4. Read the notification card.",Notification card appears saying the room moved to LP104. Unread badge shows 1.,Notification arrived in student dashboard with room change notice.,Pass,High
+15,Notifications,Delete old notifications with the Clear All Outdated button,Positive,Student has read notifications from past dates.,"User: Student portal
+Action: Click 'Clear All Outdated'","1. Open the Notifications panel on Student Portal.
+2. Click 'Clear All Outdated' button.
+3. Confirm the popup dialog.
+4. Check the notification tray.",Old notifications are removed from the screen. Tray shows 'No outdated notifications'.,Old alerts cleared cleanly with success confirmation.,Pass,Medium
