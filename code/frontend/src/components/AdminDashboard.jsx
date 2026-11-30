@@ -94,9 +94,7 @@ function AdminDashboard() {
       <div className="sideBar">
         <Link to="/adminHomePage">Home</Link>
         <Link to="/">Venue Booking</Link>
-        <Link to="#">Exam Scheduling</Link>
         <Link to="#">Calendar</Link>
-        <Link to="#">Settings</Link>
       </div> 
       <div className="adminContent">
         <div style={{ textAlign: 'center', marginBottom: '5px' }}>

@@ -64,9 +64,7 @@ function AdminHomePage(){
                 <Link to="/admin">Dashboard</Link>
                 <Link to="/admin/booking">Venue Booking</Link>
                 <Link to="/admin/schedule">View Schedule</Link>
-                <Link to="#">Exam Scheduling</Link>
                 <Link to="#">Calendar</Link>
-                <Link to="#">Settings</Link>
             </div> 
 
             <div className="adminContent">

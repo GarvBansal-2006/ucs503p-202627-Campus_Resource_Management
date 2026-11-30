@@ -133,9 +133,7 @@ function AdminBooking() {
       <div className="sideBar">
         <Link to="/adminHomePage">Home</Link>
         <Link to="/admin/booking">Venue Booking</Link>
-        <Link to="#">Exam Scheduling</Link>
         <Link to="#">Calendar</Link>
-        <Link to="#">Settings</Link>
       </div> 
       <div className="adminContent">
         <h2 style={{ color: '#1800ad', marginBottom: '5px' }}>Book a Venue (Admin)</h2>

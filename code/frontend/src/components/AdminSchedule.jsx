@@ -159,7 +159,6 @@ function AdminSchedule() {
         <Link to="/admin/requests">Pending Requests</Link>
         <Link to="/admin/booking">Venue Booking</Link>
         <Link to="/admin/schedule">View Schedule</Link>
-        <Link to="#">Settings</Link>
       </div> 
       <div className="adminContent" style={{ display: "flex", flexDirection: "column", height: "calc(100vh - 120px)", overflow: "hidden", boxSizing: "border-box", gap: 0 }}>
         <style>{`

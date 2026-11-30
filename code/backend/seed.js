@@ -216,8 +216,8 @@ async function seed() {
 
         // 1. Create Admin
         await User.create({
-            name: "Admin User",
-            email: "admin@test.edu",
+            name: "Admin 1",
+            email: "admin1@test.edu",
             password: hashedPassword,
             role: "Admin"
         });
