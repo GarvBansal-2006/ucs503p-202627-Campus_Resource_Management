@@ -306,6 +306,37 @@ This Diagram illustrates the functional requirements and user interactions acros
 
 This Deployment Diagram illustrates the three-tier physical architecture and runtime deployment topology of the Campus Resource Allocator system. At the client tier, a User/PC/Browser device node hosts the frontend React+Vite Web App, which serves as the primary interface for end users. This client tier communicates over HTTPS with the middle-tier Application Server execution environment. The Application Server runs a Node.js+Express.js API server that encapsulates the core Business Logic (Services) and exposes RESTful API Endpoints to process incoming requests, handle authentication, and execute scheduling workflows. At the data tier, the Application Server connects via TCP to a dedicated Server Database node. This backend node houses a MongoDB Database Server managing the persistent Database artifact, which stores all room specifications, user records, and booking data.
 \clearpage
+\section{Gantt Chart}
+This section displays the distribution of work completed by both the project contributors , and the corresponding time.
+
+
+
+\begin{figure}[htbp]
+    \centering
+  \includegraphics[width=0.8\textwidth]{GanttImage1.jpg}
+    
+    \label{fig:gant1}
+\end{figure}
+\newline
+
+\begin{figure}[htbp]
+    \centering
+  \includegraphics[width=0.8\textwidth]{GanttImage2.jpg}
+    
+    \label{fig:gant2}
+\end{figure}
+\newline 
+
+\begin{figure}[htbp]
+    \centering
+  \includegraphics[width=0.8\textwidth]{GanttImage3.jpg}
+    \caption{Gantt Chart from 03 August 2026 to 30 November 2026}
+    \label{fig:gant3}
+\end{figure}
+\newline
+\newline
+The Gantt chart above illustrates the complete development timeline for the Campus Resource Allocator project from August 3 to November 30, 2026. Divided into twelve sequential phases spanning initial planning, database design, core module implementation, deployment, and final documentation; it tracks individual task assignments and demonstrates 100\% completion across all project milestones.
+\clearpage
 
 \section{Testing and Evaluation}
 \subsection{Testing Methodology}
@@ -365,7 +396,7 @@ Workflow Efficiency & Fewer manual steps & Coordinator actions to resolve a conf
 \caption{Evaluation metrics and verification methods.}
 \end{table}
 \subsection{Pilot Validation}
-The proposal planned a pilot with one coordinator, one affected lecturer and 10--15 students. Record the outcome here: \fillin{pilot date, participants, observations, issues found}.
+The proposal planned a pilot with one coordinator, one affected lecturer and 10--15 students. 
 
 \subsection{Analysis}
 The system reliably detects double bookings and validates requests against capacity, facilities, availability and activity type. The principal engineering challenge was producing useful alternatives during conflicts; it was addressed by constraint-based filtering followed by rule-based ranking, with relaxation only when no strict match exists. Keeping the coordinator as the final decision-maker preserved human control over priority decisions.
@@ -395,7 +426,7 @@ Proximity-aware ranking & Subsequent deliverable & Included in ranking \\
 In-app notifications & Subsequent deliverable & Delivered \\
 Authenticated access & Subsequent deliverable & JWT with role-based access \\
 Database & Managed relational DB & MongoDB Atlas (document store) \\
-CI/CD to staging & Automated build and test & \fillin{state what was actually set up} \\
+CI/CD to staging & Automated build and test & Deployed using Render \\
 \bottomrule
 \end{tabular}
 \caption{Planned versus delivered scope.}
